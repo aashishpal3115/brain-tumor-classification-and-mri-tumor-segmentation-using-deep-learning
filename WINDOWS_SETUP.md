@@ -89,6 +89,15 @@ python api.py -h
 
 ## 6. Run the web app
 
+**Easiest — one command** (equivalent of `npm run dev`):
+
+```powershell
+.\dev.ps1        # PowerShell
+.\dev.bat        # Command Prompt / double-click in Explorer
+```
+
+Or run uvicorn directly:
+
 ```powershell
 $env:APP_ENV = "development"   # disables the per-IP rate limit for local testing
 python -m uvicorn web.main:app --host 127.0.0.1 --port 8000 --reload
