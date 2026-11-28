@@ -1,16 +1,14 @@
 # Brain Tumor Segmentation
 [![forthebadge](https://forthebadge.com/images/badges/made-with-python.svg)](https://www.python.org/)
-[![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://github.com/sdsubhajitdas)
-[![forthebadge](https://forthebadge.com/images/badges/check-it-out.svg)](https://github.com/sdsubhajitdas/Brain-Tumor-Segmentation)
+[![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://github.com/aashishpal3115)
+[![forthebadge](https://forthebadge.com/images/badges/check-it-out.svg)](https://github.com/aashishpal3115/brain-tumor-classification-and-mri-tumor-segmentation-using-deep-learning)
 [![forthebadge](https://forthebadge.com/images/badges/uses-badges.svg)](https://forthebadge.com)<br>
-[![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](https://opensource.org/licenses/MIT)
-[![Maintenance](https://img.shields.io/badge/Maintenance-Yes-brightgreen)](https://github.com/sdsubhajitdas/Brain-Tumor-Segmentation/graphs/commit-activity)
-[![GitHub issues](https://img.shields.io/github/issues/sdsubhajitdas/Brain-Tumor-Segmentation.svg)](https://github.com/sdsubhajitdas/Brain-Tumor-Segmentation/issues)
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://bts.subhajitdas.me)
+[![Maintenance](https://img.shields.io/badge/Maintenance-Yes-brightgreen)](https://github.com/aashishpal3115/brain-tumor-classification-and-mri-tumor-segmentation-using-deep-learning/graphs/commit-activity)
+[![GitHub issues](https://img.shields.io/github/issues/aashishpal3115/brain-tumor-classification-and-mri-tumor-segmentation-using-deep-learning.svg)](https://github.com/aashishpal3115/brain-tumor-classification-and-mri-tumor-segmentation-using-deep-learning/issues)
 
 This project uses [U-Net Architecture](https://arxiv.org/abs/1505.04597) to create segmentation masks for brain tumor images.
 
-**[Try the live demo →](https://bts.subhajitdas.me)** Upload an MRI slice (or pick a sample study) and see the model's predicted tumor mask in your browser.
+Upload an MRI slice (or pick a sample study) in the web app and see the model's predicted tumor mask in your browser — see [WINDOWS_SETUP.md](WINDOWS_SETUP.md) for local setup instructions.
 
 ## Overview
 - [Dataset Used](#Dataset-Used)
@@ -69,7 +67,7 @@ This project uses Python 3.
 
 Clone the project.
 ```bash
-git clone https://github.com/sdsubhajitdas/Brain-Tumor-Segmentation.git
+git clone https://github.com/aashishpal3115/brain-tumor-classification-and-mri-tumor-segmentation-using-deep-learning.git
 cd Brain-Tumor-Segmentation
 ```
 Create and activate an isolated virtual environment, so this project's dependencies
@@ -141,6 +139,3 @@ Some samples from our training dataset output are below. The top best results ar
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-
-## License
-[MIT License](LICENSE)

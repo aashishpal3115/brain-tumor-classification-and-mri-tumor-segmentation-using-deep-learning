@@ -1,5 +1,12 @@
 # Brain Tumor Segmentation — Project Memory & Roadmap
 
+> **Ownership note:** this repo is Ashish Pal's fork of the original project by
+> Subhajit Das (`sdsubhajitdas/Brain-Tumor-Segmentation`). References below to
+> `*.subhajitdas.me` domains, the Dokploy deployment, PR numbers, and branch
+> names describe the *upstream* project's history — they are not resources owned
+> by or deployed for this fork. The upstream Umami analytics script was removed
+> from `web/templates/base.html`; `window.track()` remains as a no-op stub.
+
 ## What this project is
 A PyTorch project that segments brain tumors in MRI scans using a custom 4-block-deep
 U-Net (`bts/model.py: DynamicUNet`). Trained on Jun Cheng's 3064-image figshare
@@ -26,8 +33,8 @@ is combined onto this one branch, open as a single PR against `master`.
 
 - **Stack**: Python 3.14.2, torch 2.13.0 / torchvision 0.28.0, FastAPI + vanilla JS
   for the web app.
-- **Live app**: https://bts.subhajitdas.me — deployed via Dokploy (project "Brain
-  Tumor Segmentation", app "Web"), auto-deploys on push to `master`.
+- **Live app (upstream only)**: https://bts.subhajitdas.me — the original
+  author's Dokploy deployment; not deployed for this fork.
 - History: modernization work happened on `modernize-deps` (PR #28), the web app on
   `web-app` stacked on top (PR #29). Both merged into `master` 2026-08-09.
 
@@ -78,26 +85,19 @@ is combined onto this one branch, open as a single PR against `master`.
   - **In-house per-IP rate limiter** (`web/rate_limit.py`) gates `/api/predict`.
     Skippable in dev via `APP_ENV=development`; unset or any other value (including
     the Dokploy deploy, which sets nothing) rate-limits — the safe default.
-- **Analytics**: self-hosted Umami (also on the Dokploy instance), loaded by one
-  `<script>` tag in `web/templates/base.html` so every page inherits it.
-  `data-domains="bts.subhajitdas.me"` restricts tracking to the live domain, so local
-  dev visits never show up in stats. Umami is served from `https://umami.subhajitdas.me`
-  — it must stay https, since browsers block an http script on the https site
-  (mixed content). Umami site name "Brain Tumor Segmentation", website ID
-  `bac2904d-8927-4555-947e-2748cc210489`. Do-Not-Track is intentionally *not* honored
-  (Umami's default — don't add `data-do-not-track="true"`).
-  - **Custom events**, fired via the guarded `window.track()` helper in `base.html`
-    (no-ops if an ad blocker removed `window.umami`): `predict-start` (`source`,
-    `sample_id`|`file_type`), `predict-success` (`source`, `inference_ms`, `dice` for
-    samples), `predict-error` (`source`, `status`; 0 = network failure, 429 = rate
-    limited), `gallery-open` (`image_id`, `dice`), and `github-click` (declarative
-    `data-umami-event` on the header link). Never send filenames, image data, error
-    text or anything identifying the uploader.
+- **Analytics (upstream only, removed in this fork)**: the original project used
+  self-hosted Umami on the author's Dokploy instance via one `<script>` tag in
+  `web/templates/base.html`. That tag has been removed here since the domains
+  belong to the upstream author; `window.track()` in `base.html` is now a no-op
+  stub so the `track()` calls in `web/static/js/*.js` still work unchanged.
+  Upstream details for reference: Umami served from `https://umami.subhajitdas.me`,
+  site name "Brain Tumor Segmentation", website ID
+  `bac2904d-8927-4555-947e-2748cc210489`, `data-domains="bts.subhajitdas.me"`.
 - **Dokploy deployment**: uses the existing GitHub App integration on that instance
   (no new auth needed), builds directly from the repo's root `Dockerfile`. No
   `serverId` set — deploys on the Dokploy host itself (no separate remote servers are
-  registered on this instance). Domain `bts.subhajitdas.me` → port 8000, https,
-  Let's Encrypt.
+  registered on this instance). Upstream domain `bts.subhajitdas.me` → port 8000,
+  https, Let's Encrypt. No equivalent deployment exists for this fork.
 
 ## Frontend redesign
 Full visual redesign of the 3 pages (`/`, `/about`, `/gallery`) plus a new 404 page,
